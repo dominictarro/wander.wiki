@@ -1,6 +1,6 @@
 # Wandbox
-**Wander** is operates around the **`Wandbox`** class.
-This class contains methods for accessing all API endpoints. It can initialize a class session, or can be used to create a unique session belonging to an instance.
+**Wander** operates around the **`Wandbox`** class.
+This class contains methods for accessing all of Wandbox's API endpoints. It can initialize a class session, or it can be used to create a unique session belonging to an instance.
 ```py
 import asyncio
 from wander import Wandbox
@@ -52,9 +52,11 @@ async def main():
 import asyncio
 from wander import Wandbox
 
+# Demo Python code
 cpy = "cpython-3.8.0"
 cpy_code = """print('Hello, World!')"""
 
+# Demo C++ code
 gcc = "gcc-10.1.0-c"
 gcc_code = """
 #include <iostream>
@@ -72,6 +74,7 @@ async def main():
 
     # Post code to be compiled
     results = await Wandbox.compile(code=cpy_code, compiler=cpy)
+    
 
     # Post code to be compiled and receive compiler results in `ndjson` form.
     results_nd = await Wandbox.compile_nd(code=cpy_code, compiler=cpy)
@@ -84,3 +87,4 @@ async def main():
 
 asyncio.run(main())
 ```
+
