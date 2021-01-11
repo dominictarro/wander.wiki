@@ -73,11 +73,14 @@ async def main():
     # Post code to be compiled
     results = await Wandbox.compile(code=cpy_code, compiler=cpy)
 
-    # Post code to be compiled and receive a permanent link to access its results by
-    permlink = await Wandbox.compile(code=gcc_code, compiler=gcc, stdin=100, save=True)
-
     # Post code to be compiled and receive compiler results in `ndjson` form.
     results_nd = await Wandbox.compile_nd(code=cpy_code, compiler=cpy)
+
+    # Post code to be compiled and receive a permanent link to access its results by
+    permlink_1 = await Wandbox.compile(code=gcc_code, compiler=gcc, stdin=100, save=True)
+
+    # Another means of posting code to be compiled and receiving a permanent link to access its results by
+    permlink_2 = await Wandbox.permlink(code=gcc_code, compiler=gcc, stdin=100)
 
 asyncio.run(main())
 ```
