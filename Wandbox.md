@@ -15,6 +15,10 @@ async def main():
 
     # Create a second unique session, independent of the class and other instance
     wb_2 = Wandbox()
+
+    await Wandbox.close()
+    await wb.close()
+    await wb_2.close()
  
 asyncio.run(main())
 ```
@@ -87,4 +91,3 @@ async def main():
 
 asyncio.run(main())
 ```
-
