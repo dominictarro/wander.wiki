@@ -66,5 +66,7 @@ asyncio.run(main())
 ```
 
 ## Document Format
-API results are returned in their primitive form. The model image demonstrates the functions and displays the structure of the API's results.
+API results are returned in their primitive form. The model image demonstrates the functions and displays the structure of the API's results. Can also be viewed [here](https://github.com/melpon/wandbox/blob/master/kennel2/API.rst#get-permlinklink).
+
+
 ![](https://github.com/dominictarro/wander/blob/main/supp/model-doc.jpg)
