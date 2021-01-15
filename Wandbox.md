@@ -21,6 +21,8 @@ async def main():
 
     # Get a user's activity status (online/offline) and GitHub username given the active session
     user = await Wandbox.get_user(session="a_session_id")
+
+asyncio.run(main())
 ```
 
 ## POST methods
