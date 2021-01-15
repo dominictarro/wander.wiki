@@ -1,36 +1,8 @@
 # Wandbox
 **Wander** operates around the **`Wandbox`** class.
-This class contains methods for accessing all of Wandbox's API endpoints. It can initialize a class session, or it can be used to create a unique session belonging to an instance.
-```py
-import asyncio
-from wander import Wandbox
+This class contains methods for accessing all of Wandbox's API endpoints.
 
-async def main():
-    # Initialize the session as a class variable
-    await Wandbox.connect()
-
-    # Initialize a session unique to an instance
-    # Assumes an asynchronous event loop is already active
-    wb = Wandbox()
-
-    # Create a second unique session, independent of the class and other instance
-    wb_2 = Wandbox()
-
-    await Wandbox.close()
-    await wb.close()
-    await wb_2.close()
- 
-asyncio.run(main())
-```
-
-## **`Wandbox`** class variables
-`Wanbox.session`
-- `ClientSession` instance from `aiohttp`. Assumes session has been initialized as a class variable.
-
-`Wandbox.url`
-- Root url for the Wandbox API `https://wandbox.org/api/`.
-
-## **`Wandbox`** GET methods
+## GET methods
 ```py
 import asyncio
 from wander import Wandbox
@@ -39,7 +11,7 @@ async def main():
     await Wandbox.connect()
 
     # Get a list of all Wandbox compilers
-    compilers = await Wandbox.fetch_list()
+    compilers = await Wandbox.compilers()
 
     # Get compiled results from some permanent link
     link_result = await Wandbox.get_permlink(link="a_link_assigned_by_wandbox") 
@@ -51,7 +23,7 @@ async def main():
     user = await Wandbox.get_user(session="a_session_id")
 ```
 
-## **`Wandbox`** POST methods
+## POST methods
 ```py
 import asyncio
 from wander import Wandbox
@@ -79,7 +51,6 @@ async def main():
     # Post code to be compiled
     results = await Wandbox.compile(code=cpy_code, compiler=cpy)
     
-
     # Post code to be compiled and receive compiler results in `ndjson` form.
     results_nd = await Wandbox.compile_nd(code=cpy_code, compiler=cpy)
 
@@ -87,7 +58,10 @@ async def main():
     permlink_1 = await Wandbox.compile(code=gcc_code, compiler=gcc, stdin=100, save=True)
 
     # Another means of posting code to be compiled and receiving a permanent link to access its results by
-    permlink_2 = await Wandbox.permlink(code=gcc_code, compiler=gcc, stdin=100)
+    permlink_2 = await Wandbox.post_permlink(code=gcc_code, compiler=gcc, stdin=100)
 
 asyncio.run(main())
 ```
+
+## Document Format
+API results are returned in their primitive form.
